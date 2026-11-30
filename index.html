@@ -115,6 +115,49 @@ body.yb-b #info .a{font-size:5.8vmin} body.yb-b #info .d{font-size:3.9vmin} body
 .nt .n3 .note{width:29vmin}.nt .n3 .txt{font-size:4.6vmin}
 .nt .note.sari{background:#FFE98A}.nt .note.pembe{background:#FFC2D4}.nt .note.mavi{background:#BFE3FF}.nt .note.yesil{background:#C8F0B8}
 .nt.yeni .note{-webkit-animation:pop .8s cubic-bezier(.2,1.4,.4,1) both;animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
+/* Yeni not: karakter cama vurur, sonra not gelir */
+.ntkok{position:absolute;top:0;left:0;right:0;bottom:0}
+.ntkok.anim .nt .head{-webkit-animation:belir .6s ease 3.1s both;animation:belir .6s ease 3.1s both}
+.ntkok.anim .nt.yeni .note{-webkit-animation-delay:3.3s;animation-delay:3.3s}
+.ntkok.anim .nt.yeni .note:nth-child(2){-webkit-animation-delay:3.5s;animation-delay:3.5s}
+.ntkok.anim .nt.yeni .note:nth-child(3){-webkit-animation-delay:3.7s;animation-delay:3.7s}
+@-webkit-keyframes belir{from{opacity:0}to{opacity:.8}}
+@keyframes belir{from{opacity:0}to{opacity:.8}}
+.kapi{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:5;overflow:hidden}
+.kapi .av{position:absolute;bottom:0;left:50%;width:62vmin;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;
+  -webkit-transform:translate(-50%,105%);transform:translate(-50%,105%);
+  -webkit-animation:avGir .7s cubic-bezier(.2,1.2,.4,1) .1s forwards,avKose .9s ease-in-out 2.7s forwards;
+  animation:avGir .7s cubic-bezier(.2,1.2,.4,1) .1s forwards,avKose .9s ease-in-out 2.7s forwards}
+.kapi .av svg{width:100%;height:auto;display:block}
+@-webkit-keyframes avGir{to{-webkit-transform:translate(-50%,0)}}
+@keyframes avGir{to{transform:translate(-50%,0)}}
+@-webkit-keyframes avKose{from{left:50%;-webkit-transform:translate(-50%,0)}to{left:12%;-webkit-transform:translate(-50%,0) scale(.42)}}
+@keyframes avKose{from{left:50%;transform:translate(-50%,0)}to{left:12%;transform:translate(-50%,0) scale(.42)}}
+.kapi .kol{-webkit-transform-origin:196px 262px;transform-origin:196px 262px;-webkit-transform:rotate(55deg);transform:rotate(55deg);
+  -webkit-animation:kolKalk .45s ease-out .6s forwards,kolIn .5s ease-in 2.4s forwards;animation:kolKalk .45s ease-out .6s forwards,kolIn .5s ease-in 2.4s forwards}
+@-webkit-keyframes kolKalk{to{-webkit-transform:rotate(0)}}
+@keyframes kolKalk{to{transform:rotate(0)}}
+@-webkit-keyframes kolIn{from{-webkit-transform:rotate(0)}to{-webkit-transform:rotate(55deg)}}
+@keyframes kolIn{from{transform:rotate(0)}to{transform:rotate(55deg)}}
+.kapi .yumruk{-webkit-transform-box:fill-box;transform-box:fill-box;-webkit-transform-origin:center;transform-origin:center;
+  -webkit-animation:tik 1.3s ease-in-out 1s both;animation:tik 1.3s ease-in-out 1s both}
+@-webkit-keyframes tik{0%,22%,50%,72%,100%{-webkit-transform:scale(1)}10%,60%{-webkit-transform:scale(1.32)}}
+@keyframes tik{0%,22%,50%,72%,100%{transform:scale(1)}10%,60%{transform:scale(1.32)}}
+.kapi .dalga{-webkit-transform-box:fill-box;transform-box:fill-box;-webkit-transform-origin:center;transform-origin:center;opacity:0;
+  -webkit-animation:dalga .7s ease-out forwards;animation:dalga .7s ease-out forwards}
+.kapi .d1{-webkit-animation-delay:1.13s;animation-delay:1.13s}.kapi .d2{-webkit-animation-delay:1.78s;animation-delay:1.78s}
+@-webkit-keyframes dalga{0%{opacity:.9;-webkit-transform:scale(.3)}100%{opacity:0;-webkit-transform:scale(2.2)}}
+@keyframes dalga{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(2.2)}}
+.kapi .tk{opacity:0;-webkit-transform-box:fill-box;transform-box:fill-box;-webkit-transform-origin:center;transform-origin:center;
+  -webkit-animation:tkPop .9s ease-out both;animation:tkPop .9s ease-out both;font:800 26px -apple-system,Roboto,sans-serif;fill:#fff;
+  stroke:#1b1406;stroke-width:5px;paint-order:stroke}
+.kapi .t1{-webkit-animation-delay:1.13s;animation-delay:1.13s}.kapi .t2{-webkit-animation-delay:1.78s;animation-delay:1.78s}
+@-webkit-keyframes tkPop{0%{opacity:0;-webkit-transform:scale(.4)}15%{opacity:1;-webkit-transform:scale(1.15)}30%{-webkit-transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+@keyframes tkPop{0%{opacity:0;transform:scale(.4)}15%{opacity:1;transform:scale(1.15)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.kapi .cam{position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 62% 42%,rgba(255,255,255,.22),rgba(255,255,255,0) 40%);
+  opacity:0;-webkit-animation:camP 1.3s linear 1s both;animation:camP 1.3s linear 1s both}
+@-webkit-keyframes camP{0%,20%,50%,72%,100%{opacity:0}10%,60%{opacity:1}}
+@keyframes camP{0%,20%,50%,72%,100%{opacity:0}10%,60%{opacity:1}}
 @-webkit-keyframes pop{from{-webkit-transform:scale(.6);opacity:0}}
 @keyframes pop{from{transform:scale(.6) rotate(0);opacity:0}}
 
@@ -290,6 +333,11 @@ input[type=checkbox]{width:24px;height:24px}
     <div class="row"><label for="oEkSaat">· Saat ekranı</label><input type="checkbox" id="oEkSaat"></div>
     <div class="row"><label for="oEkHava">· Hava durumu (5 gün)</label><input type="checkbox" id="oEkHava"></div>
     <div class="row"><label for="oEkNot">· Not panosu</label><input type="checkbox" id="oEkNot"></div>
+    <div class="row"><label for="oNotTekrar">· Not tekrar sıklığı (not süresi boyunca)</label>
+      <select id="oNotTekrar"><option value="0">Sırayla (tekrar yok)</option><option value="3">Her 3 dk</option>
+        <option value="5">Her 5 dk</option><option value="10">Her 10 dk</option><option value="15">Her 15 dk</option></select></div>
+    <div class="row"><label for="oNotAnim">· Yeni notta karakter animasyonu</label><input type="checkbox" id="oNotAnim"></div>
+    <div class="row"><label for="oNotSes">· Cama vurma sesi</label><input type="checkbox" id="oNotSes"></div>
     <div class="row"><label for="oEkHaber">· Haberler (filtreli)</label><input type="checkbox" id="oEkHaber"></div>
     <div class="full kats" id="oKats"><label style="display:block;margin-bottom:4px">Haber konuları</label>
       <label><input type="checkbox" value="spor"> Spor</label>
@@ -335,11 +383,11 @@ input[type=checkbox]{width:24px;height:24px}
 (function () {
   'use strict';
 
-  var VERSION = 'v2.0.1';
+  var VERSION = 'v2.2';
   var KEY = 'cerceve_ayar';
   var DEF = {
     api: '', sure: 10, yerlesim: 'akilli', gecis: 'fade', sira: 'karisik', video: true, ses: false,
-    yenile: 5, araEkran: 8, araSure: 10, ekSaat: true, ekHava: true, ekNot: true, ekHaber: true, ekSpor: true, ekAni: true, sporTakim: 'bjk_futbol,bjk_basket,vakifbank,milli', haberKat: 'spor,bilim,teknoloji,kultur', sehir: 'İstanbul', lat: 41.01, lon: 28.98, yazi: 'o', bilgi: true, saat: true, bulanik: true, geceBas: '', geceBit: ''
+    yenile: 5, araEkran: 8, araSure: 10, ekSaat: true, ekHava: true, ekNot: true, notAnim: true, notSes: true, notTekrar: 5, ekHaber: true, ekSpor: true, ekAni: true, sporTakim: 'bjk_futbol,bjk_basket,vakifbank,milli', haberKat: 'spor,bilim,teknoloji,kultur', sehir: 'İstanbul', lat: 41.01, lon: 28.98, yazi: 'o', bilgi: true, saat: true, bulanik: true, geceBas: '', geceBit: ''
   };
 
   function $(id) { return document.getElementById(id); }
@@ -665,6 +713,7 @@ input[type=checkbox]{width:24px;height:24px}
           if (!gorulenNot[n.id]) { gorulenNot[n.id] = 1; if (!notIlk) yeni = true; }
         });
         notlar = d.notlar || [];
+        if (!aktifNotlar().length) sonNotZamani = Date.now();
         notIlk = false;
         if (yeni) { bekleyenNot = true; toast('💌 Yeni not geldi'); }
       }).catch(function () {});
@@ -678,8 +727,95 @@ input[type=checkbox]{width:24px;height:24px}
     if (d.toDateString() === y.toDateString()) return 'dün ' + hm;
     return fmtDate(iso);
   }
+  // Süresi dolmamış notlar (sunucu da eler; liste 1 dk eski olabileceği için burada da kontrol)
+  var sonNotZamani = Date.now();
+  function aktifNotlar() {
+    var simdi = Date.now();
+    return notlar.filter(function (n) { return !n.bitis || new Date(n.bitis).getTime() > simdi; });
+  }
+
+  // ---- Karakterler (orijinal çizim) ----
+  // Yazan adında "ilker" geçerse İlker karakteri, diğerleri eş karakteri
+  function karakterTuru(yazan) { return trLow(yazan).indexOf('ilker') > -1 ? 'ilker' : 'es'; }
+  function trLow(t) { return String(t || '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase(); }
+  function avatarSvg(tur) {
+    var ten = '#E9B48C', tenK = '#D79A72', sac = '#2B1E17';
+    var e = tur === 'ilker';
+    var desen = '<defs><pattern id="ek_' + tur + '" width="14" height="14" patternUnits="userSpaceOnUse">' +
+      (e ? '<rect width="14" height="14" fill="#B8323A"/><rect width="7" height="14" fill="#D9545C" opacity=".75"/><rect width="14" height="7" fill="#F2D6D0" opacity=".45"/>'
+         : '<rect width="14" height="14" fill="#F4F1EC"/>') + '</pattern></defs>';
+    var govde = e
+      ? '<path d="M12 300 Q14 222 120 208 Q226 222 228 300 Z" fill="url(#ek_ilker)"/><path d="M96 210 L120 236 L144 210" fill="#1d1d22"/>'
+      : '<path d="M12 300 Q14 222 120 208 Q226 222 228 300 Z" fill="#1E1E24"/><path d="M92 212 Q120 244 148 212 L140 300 L100 300 Z" fill="url(#ek_es)"/>';
+    var arkaSac = e ? '' : '<path d="M56 122 Q46 58 120 50 Q194 58 184 122 Q198 170 188 214 Q202 244 184 270 Q170 286 150 272 Q166 240 160 200 Q164 170 158 150 L82 150 Q76 170 80 200 Q74 240 90 272 Q70 286 56 270 Q38 244 52 214 Q42 170 56 122 Z" fill="' + sac + '"/>';
+    var bas = '<rect x="104" y="176" width="32" height="38" rx="10" fill="' + tenK + '"/>' +
+      '<ellipse cx="68" cy="138" rx="9" ry="13" fill="' + tenK + '"/><ellipse cx="172" cy="138" rx="9" ry="13" fill="' + tenK + '"/>' +
+      '<ellipse cx="120" cy="130" rx="52" ry="60" fill="' + ten + '"/>';
+    var onSac;
+    if (e) {
+      onSac = '';
+      var kb = [[72,98],[84,80],[98,70],[114,64],[130,64],[146,70],[160,80],[170,96],[78,112],[166,112],[92,86],[108,78],[124,76],[140,80],[154,88]];
+      kb.forEach(function (k) { onSac += '<circle cx="' + k[0] + '" cy="' + k[1] + '" r="15" fill="' + sac + '"/>'; });
+      onSac += '<path d="M66 128 Q66 98 82 96 L84 124 Z M174 128 Q174 98 158 96 L156 124 Z" fill="' + sac + '"/>';
+    } else {
+      onSac = '<path d="M66 124 Q64 70 120 66 Q178 68 176 124 Q160 90 118 92 Q92 94 78 108 Q72 116 66 124 Z" fill="' + sac + '"/>' +
+        '<path d="M66 118 Q58 160 66 196 Q60 222 72 240 L84 228 Q76 206 80 186 Q72 156 76 126 Z M174 118 Q182 160 174 196 Q180 222 168 240 L156 228 Q164 206 160 186 Q168 156 166 126 Z" fill="' + sac + '"/>';
+    }
+    var yuz = '<path d="M90 112 Q100 106 110 111" stroke="' + sac + '" stroke-width="' + (e ? 5 : 3.5) + '" fill="none" stroke-linecap="round"/>' +
+      '<path d="M130 111 Q140 106 150 112" stroke="' + sac + '" stroke-width="' + (e ? 5 : 3.5) + '" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="100" cy="128" r="5.5" fill="#2a1a12"/><circle cx="140" cy="128" r="5.5" fill="#2a1a12"/>' +
+      '<circle cx="102" cy="126" r="1.8" fill="#fff"/><circle cx="142" cy="126" r="1.8" fill="#fff"/>' +
+      '<path d="M120 132 Q116 146 121 150" stroke="' + tenK + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    if (e) {
+      yuz += '<path d="M68 132 Q70 198 120 208 Q170 198 172 132 Q166 160 150 168 Q136 158 120 160 Q104 158 90 168 Q74 160 68 132 Z" fill="' + sac + '"/>' +
+        '<path d="M96 160 Q120 150 144 160 Q132 166 120 164 Q108 166 96 160 Z" fill="' + sac + '"/>' +
+        '<path d="M102 170 Q120 184 138 170 Q120 176 102 170 Z" fill="#fff"/>' +
+        '<g stroke="#9C928A" stroke-width="2" stroke-linecap="round"><path d="M84 182 l4 -6"/><path d="M152 180 l-4 -6"/><path d="M118 196 l2 -6"/><path d="M134 192 l1 -6"/><path d="M100 190 l2 -6"/></g>';
+    } else {
+      yuz += '<circle cx="88" cy="150" r="9" fill="#F2928A" opacity=".45"/><circle cx="152" cy="150" r="9" fill="#F2928A" opacity=".45"/>' +
+        '<path d="M100 160 Q120 182 140 160 Q120 168 100 160 Z" fill="#fff" stroke="#C2565A" stroke-width="2"/>' +
+        '<path d="M92 124 l-4 -3 M148 124 l4 -3" stroke="#2a1a12" stroke-width="2" stroke-linecap="round"/>';
+    }
+    // vuran kol (sağ) + yumruk + dalga + "TIK" yazıları
+    var kolRenk = e ? 'url(#ek_ilker)' : '#1E1E24';
+    var kol = '<g class="kol"><path d="M182 270 Q206 210 204 120 L230 118 Q236 214 210 280 Z" fill="' + kolRenk + '"/>' +
+      '<g class="yumruk"><circle cx="217" cy="104" r="22" fill="' + ten + '"/>' +
+      '<path d="M203 96 q7 -5 14 0 M210 90 q7 -5 14 0 M217 98 q7 -5 14 0" stroke="' + tenK + '" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>';
+    var efekt = '<circle class="dalga d1" cx="217" cy="104" r="26" fill="none" stroke="#fff" stroke-width="4"/>' +
+      '<circle class="dalga d2" cx="217" cy="104" r="26" fill="none" stroke="#fff" stroke-width="4"/>' +
+      '<text class="tk t1" x="232" y="58">TIK!</text><text class="tk t2" x="168" y="40">TIK!</text>';
+    return '<svg viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg" overflow="visible">' + desen + arkaSac + govde + bas + onSac + yuz + kol + efekt + '</svg>';
+  }
+
+  // Cama vurma sesi (WebAudio, dosya gerektirmez). İlk dokunuşta ses açılır.
+  var sesCtx = null;
+  function sesAc() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!sesCtx) sesCtx = new AC();
+      if (sesCtx.state === 'suspended') sesCtx.resume();
+    } catch (e) {}
+  }
+  function tikSesi(gecikmeler) {
+    if (!cfg.notSes) return;
+    sesAc();
+    if (!sesCtx || sesCtx.state !== 'running') return;
+    gecikmeler.forEach(function (g) {
+      var t = sesCtx.currentTime + g, len = Math.floor(sesCtx.sampleRate * 0.09);
+      var buf = sesCtx.createBuffer(1, len, sesCtx.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+      var src = sesCtx.createBufferSource(); src.buffer = buf;
+      var bp = sesCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1100; bp.Q.value = 1.4;
+      var gn = sesCtx.createGain(); gn.gain.setValueAtTime(0.9, t);
+      src.connect(bp); bp.connect(gn); gn.connect(sesCtx.destination);
+      src.start(t);
+    });
+  }
+
   function notHtml(yeni) {
-    var list = notlar.slice(0, 3), rot = [-2.2, 1.6, -1.2];
+    sonNotZamani = Date.now();
+    var list = aktifNotlar().slice(0, 3), rot = [-2.2, 1.6, -1.2];
     var h = '<div class="wrap nt' + (yeni ? ' yeni' : '') + '"><div class="head">' + (yeni ? '💌 Yeni not' : '📌 Not panosu') + '</div>' +
       '<div class="notes n' + list.length + '">';
     list.forEach(function (n, i) {
@@ -687,7 +823,11 @@ input[type=checkbox]{width:24px;height:24px}
         '<div class="txt">' + esc(n.metin) + '</div>' +
         '<div class="by">— ' + esc(n.yazan) + ' · ' + notZaman(n.tarih) + '</div></div>';
     });
-    return h + '</div></div>';
+    h += '</div></div>';
+    if (yeni && cfg.notAnim && list[0]) {
+      h = '<div class="ntkok anim"><div class="kapi"><div class="cam"></div><div class="av">' + avatarSvg(karakterTuru(list[0].yazan)) + '</div></div>' + h + '</div>';
+    }
+    return h;
   }
 
   // ---------- Filtreli haberler ----------
@@ -844,7 +984,7 @@ input[type=checkbox]{width:24px;height:24px}
     var a = [];
     if (cfg.ekSaat) a.push('saat');
     if (cfg.ekHava && wx && wx.days && wx.days.length) a.push('hava');
-    if (cfg.ekNot && notlar.length) a.push('not');
+    if (cfg.ekNot && !cfg.notTekrar && aktifNotlar().length) a.push('not');
     if (cfg.ekHaber && haberler.length) a.push('haber');
     if (cfg.ekAni && anilar().liste.length) a.splice(1, 0, 'ani');
     if (cfg.ekSpor && seciliTakimlar().length) {
@@ -904,8 +1044,16 @@ input[type=checkbox]{width:24px;height:24px}
   function next() {
     if (!items.length) return;
     if (night) { clearTimeout(timer); timer = null; return; }
-    if (bekleyenNot && cfg.ekNot && notlar.length) {   // yeni not sırasını beklemez
-      bekleyenNot = false; showAra(notHtml(true), Math.max(cfg.araSure, 15)); return;
+    if (bekleyenNot && cfg.ekNot && aktifNotlar().length) {   // yeni not sırasını beklemez
+      bekleyenNot = false;
+      showAra(notHtml(true), Math.max(cfg.araSure, 15) + (cfg.notAnim ? 4 : 0));
+      if (cfg.notAnim) tikSesi([1.13, 1.78]);
+      return;
+    }
+    if (cfg.ekNot && cfg.notTekrar > 0 && !onAra && aktifNotlar().length &&
+        Date.now() - sonNotZamani >= cfg.notTekrar * 60000) {   // aktif not her X dakikada bir tekrar gelir
+      showAra(notHtml(false), Math.max(cfg.araSure, 12));
+      return;
     }
     if (cfg.araEkran > 0 && !onAra && sayac >= cfg.araEkran) { sayac = 0; if (siradakiEkran()) return; }
     if (cfg.araEkran > 0 && sayac === cfg.araEkran - 2) fetchWeather();   // ara ekrandan önce hava verisini tazele
@@ -1191,6 +1339,7 @@ input[type=checkbox]{width:24px;height:24px}
   });
   document.addEventListener('click', function (e) {
     if (isPanelOpen()) return;
+    sesAc();
     if (firstTouch) { firstTouch = false; goFull(); keepAwake(); }
     if (barVisible()) hideBar(); else showBar();
   });
@@ -1236,7 +1385,7 @@ input[type=checkbox]{width:24px;height:24px}
   function openSettings() {
     hideBar();
     setSel('oSure', cfg.sure); setSel('oYerlesim', cfg.yerlesim); setSel('oYazi', cfg.yazi); setSel('oGecis', cfg.gecis); setSel('oSira', cfg.sira); setSel('oYenile', cfg.yenile); setSel('oAra', cfg.araEkran); setSel('oAraSure', cfg.araSure);
-    $('oEkSaat').checked = cfg.ekSaat; $('oEkHava').checked = cfg.ekHava; $('oEkNot').checked = cfg.ekNot; $('oEkHaber').checked = cfg.ekHaber; $('oEkSpor').checked = cfg.ekSpor; $('oEkAni').checked = cfg.ekAni;
+    $('oEkSaat').checked = cfg.ekSaat; $('oEkHava').checked = cfg.ekHava; $('oEkNot').checked = cfg.ekNot; $('oNotAnim').checked = cfg.notAnim; $('oNotSes').checked = cfg.notSes; setSel('oNotTekrar', cfg.notTekrar); $('oEkHaber').checked = cfg.ekHaber; $('oEkSpor').checked = cfg.ekSpor; $('oEkAni').checked = cfg.ekAni;
     [].forEach.call($('oTakims').querySelectorAll('input'), function (c) { c.checked = (',' + cfg.sporTakim + ',').indexOf(',' + c.value + ',') > -1; });
     [].forEach.call($('oKats').querySelectorAll('input'), function (c) { c.checked = (',' + cfg.haberKat + ',').indexOf(',' + c.value + ',') > -1; });
     $('oVideo').checked = cfg.video; $('oSes').checked = cfg.ses; $('oBilgi').checked = cfg.bilgi;
@@ -1254,7 +1403,7 @@ input[type=checkbox]{width:24px;height:24px}
     var before = { api: cfg.api, video: cfg.video, sira: cfg.sira, yerlesim: cfg.yerlesim, bulanik: cfg.bulanik };
     cfg.sure = +$('oSure').value; cfg.yerlesim = $('oYerlesim').value; cfg.yazi = $('oYazi').value;
     cfg.araEkran = +$('oAra').value; cfg.araSure = +$('oAraSure').value;
-    cfg.ekSaat = $('oEkSaat').checked; cfg.ekHava = $('oEkHava').checked; cfg.ekNot = $('oEkNot').checked;
+    cfg.ekSaat = $('oEkSaat').checked; cfg.ekHava = $('oEkHava').checked; cfg.ekNot = $('oEkNot').checked; cfg.notAnim = $('oNotAnim').checked; cfg.notSes = $('oNotSes').checked; cfg.notTekrar = +$('oNotTekrar').value;
     if (cfg.ekNot) fetchNotes();
     var kk = [];
     [].forEach.call($('oKats').querySelectorAll('input'), function (c) { if (c.checked) kk.push(c.value); });
@@ -1321,7 +1470,7 @@ input[type=checkbox]{width:24px;height:24px}
   else { $('setup').className = 'panel show'; govde(false); }
 
   // test için dışa aç
-  window.__cerceve = { cfg: cfg, state: function () { return { items: items.length, queue: queue.length, current: current && current.id, paused: paused, night: night }; }, next: next, prev: prev, ara: showAra, ekran: siradakiEkran, notlar: fetchNotes };
+  window.__cerceve = { cfg: cfg, state: function () { return { items: items.length, queue: queue.length, current: current && current.id, paused: paused, night: night }; }, next: next, prev: prev, ara: showAra, ekran: siradakiEkran, notlar: fetchNotes, yeniNotGoster: function () { bekleyenNot = true; next(); }, notZamanGeri: function (dk) { sonNotZamani -= dk * 60000; } };
 })();
 </script>
 </body>
