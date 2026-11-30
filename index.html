@@ -383,7 +383,7 @@ input[type=checkbox]{width:24px;height:24px}
 (function () {
   'use strict';
 
-  var VERSION = 'v2.2';
+  var VERSION = 'v2.3';
   var KEY = 'cerceve_ayar';
   var DEF = {
     api: '', sure: 10, yerlesim: 'akilli', gecis: 'fade', sira: 'karisik', video: true, ses: false,
@@ -813,10 +813,11 @@ input[type=checkbox]{width:24px;height:24px}
     });
   }
 
-  function notHtml(yeni) {
+  function notHtml(yeni, anim) {
+    var oynat = (yeni || anim) && cfg.notAnim;
     sonNotZamani = Date.now();
     var list = aktifNotlar().slice(0, 3), rot = [-2.2, 1.6, -1.2];
-    var h = '<div class="wrap nt' + (yeni ? ' yeni' : '') + '"><div class="head">' + (yeni ? '💌 Yeni not' : '📌 Not panosu') + '</div>' +
+    var h = '<div class="wrap nt' + (yeni || oynat ? ' yeni' : '') + '"><div class="head">' + (yeni ? '💌 Yeni not' : '📌 Not panosu') + '</div>' +
       '<div class="notes n' + list.length + '">';
     list.forEach(function (n, i) {
       h += '<div class="note ' + esc(n.renk || 'sari') + '" style="-webkit-transform:rotate(' + rot[i] + 'deg);transform:rotate(' + rot[i] + 'deg)">' +
@@ -824,7 +825,7 @@ input[type=checkbox]{width:24px;height:24px}
         '<div class="by">— ' + esc(n.yazan) + ' · ' + notZaman(n.tarih) + '</div></div>';
     });
     h += '</div></div>';
-    if (yeni && cfg.notAnim && list[0]) {
+    if (oynat && list[0]) {
       h = '<div class="ntkok anim"><div class="kapi"><div class="cam"></div><div class="av">' + avatarSvg(karakterTuru(list[0].yazan)) + '</div></div>' + h + '</div>';
     }
     return h;
@@ -1052,7 +1053,8 @@ input[type=checkbox]{width:24px;height:24px}
     }
     if (cfg.ekNot && cfg.notTekrar > 0 && !onAra && aktifNotlar().length &&
         Date.now() - sonNotZamani >= cfg.notTekrar * 60000) {   // aktif not her X dakikada bir tekrar gelir
-      showAra(notHtml(false), Math.max(cfg.araSure, 12));
+      showAra(notHtml(false, true), Math.max(cfg.araSure, 12) + (cfg.notAnim ? 4 : 0));
+      if (cfg.notAnim) tikSesi([1.13, 1.78]);
       return;
     }
     if (cfg.araEkran > 0 && !onAra && sayac >= cfg.araEkran) { sayac = 0; if (siradakiEkran()) return; }
