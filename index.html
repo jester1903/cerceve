@@ -338,7 +338,7 @@ input[type=checkbox]{width:24px;height:24px}
         <option value="5">Her 5 dk</option><option value="10">Her 10 dk</option><option value="15">Her 15 dk</option></select></div>
     <div class="row"><label for="oNotAnim">· Yeni notta karakter animasyonu</label><input type="checkbox" id="oNotAnim"></div>
     <div class="row"><label for="oNotSes">· Cama vurma sesi (ilk gelişte)</label><input type="checkbox" id="oNotSes"></div>
-    <div class="row"><label for="oNotKonus">· "Bir mesajınız var" sesi (ilk gelişte)</label><input type="checkbox" id="oNotKonus"></div>
+    <div class="row"><label for="oNotKonus">· "Yeni bir mesajınız var" sesi (ilk gelişte)</label><input type="checkbox" id="oNotKonus"></div>
     <div class="row"><label for="oEkHaber">· Haberler (filtreli)</label><input type="checkbox" id="oEkHaber"></div>
     <div class="full kats" id="oKats"><label style="display:block;margin-bottom:4px">Haber konuları</label>
       <label><input type="checkbox" value="spor"> Spor</label>
@@ -385,7 +385,7 @@ input[type=checkbox]{width:24px;height:24px}
 (function () {
   'use strict';
 
-  var VERSION = 'v2.5';
+  var VERSION = 'v2.6';
   var KEY = 'cerceve_ayar';
   var DEF = {
     api: '', sure: 10, yerlesim: 'akilli', gecis: 'fade', sira: 'karisik', video: true, ses: false,
@@ -717,7 +717,12 @@ input[type=checkbox]{width:24px;height:24px}
         notlar = d.notlar || [];
         if (!aktifNotlar().length) sonNotZamani = Date.now();
         notIlk = false;
-        if (yeni) { bekleyenNot = true; toast('💌 Yeni not geldi'); }
+        if (yeni) {
+          bekleyenNot = true;
+          // Ne gösteriliyor olursa olsun (fotoğraf, video, bilgi ekranı) o an kes ve notu göster.
+          // Gece modunda ekran karanlıkken kimseyi uyandırmamak için sabaha bırakılır.
+          if (!night && items.length) next();
+        }
       }).catch(function () {});
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -827,7 +832,7 @@ input[type=checkbox]{width:24px;height:24px}
     if (!window.speechSynthesis || !trSes) return zil(gecikme);
     setTimeout(function () {
       try {
-        var u = new SpeechSynthesisUtterance('Bir mesajınız var');
+        var u = new SpeechSynthesisUtterance('Yeni bir mesajınız var');
         u.voice = trSes; u.lang = trSes.lang; u.rate = 0.95; u.pitch = 1.05; u.volume = 1;
         speechSynthesis.cancel(); speechSynthesis.speak(u);
       } catch (e) { zil(0); }
@@ -1522,7 +1527,7 @@ input[type=checkbox]{width:24px;height:24px}
   fetchWeather();
   setInterval(fetchWeather, 30 * 60000);
   fetchNotes();
-  setInterval(fetchNotes, 60000);
+  setInterval(fetchNotes, 20000);
   fetchNews();
   setInterval(fetchNews, 30 * 60000);
   fetchSpor();
