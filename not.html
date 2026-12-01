@@ -88,9 +88,9 @@ textarea::placeholder{color:rgba(43,36,22,.45)}
           <button class="c-yesil" data-c="yesil" aria-label="Yeşil"></button>
         </div>
         <select id="sure" style="flex:1">
+          <option value="gun" selected>Bugün (23:59'a kadar)</option>
           <option value="3">3 saat</option>
-          <option value="gun">Gün sonuna kadar</option>
-          <option value="24" selected>1 gün</option>
+          <option value="24">24 saat</option>
           <option value="72">3 gün</option>
           <option value="168">1 hafta</option>
           <option value="0">Süresiz</option>
@@ -105,7 +105,7 @@ textarea::placeholder{color:rgba(43,36,22,.45)}
     </div>
 
     <button class="btn s" id="share">Bu sayfayı eşinle paylaş</button>
-    <div class="foot"><button class="link" id="reset">Bağlantı ayarları</button> · v1.0</div>
+    <div class="foot"><button class="link" id="reset">Bağlantı ayarları</button> · v1.1</div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -239,7 +239,12 @@ textarea::placeholder{color:rgba(43,36,22,.45)}
     var metin = $('txt').value.trim();
     if (!metin) { toast('Önce bir not yazın', true); return; }
     $('send').disabled = true; $('send').textContent = 'Gönderiliyor…';
-    call({ islem: 'notEkle', pin: cfg.pin, yazan: cfg.ad, metin: metin, renk: renk, sure: $('sure').value })
+    var sure = $('sure').value;
+    if (sure === 'gun') {                       // gün sonu telefonun yerel saatine göre hesaplanır
+      var son = new Date(); son.setHours(23, 59, 59, 0);
+      sure = String(Math.max(0.05, (son.getTime() - Date.now()) / 3600000));
+    }
+    call({ islem: 'notEkle', pin: cfg.pin, yazan: cfg.ad, metin: metin, renk: renk, sure: sure })
       .then(function () { $('txt').value = ''; upd(); toast('Not gönderildi 💌'); refresh(); })
       .catch(function (e) { toast(e.message, true); })
       .then(function () { $('send').disabled = false; $('send').textContent = 'Çerçeveye gönder'; });
