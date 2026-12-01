@@ -373,6 +373,7 @@ input[type=checkbox]{width:24px;height:24px}
 
     <div class="btns">
       <span class="ver" id="ver"></span>
+      <button class="btn s" id="oYenile2">Uygulamayı yenile</button>
       <button class="btn s" id="oCancel">Vazgeç</button>
       <button class="btn p" id="oSave">Kaydet</button>
     </div>
@@ -383,7 +384,7 @@ input[type=checkbox]{width:24px;height:24px}
 (function () {
   'use strict';
 
-  var VERSION = 'v2.3';
+  var VERSION = 'v2.4';
   var KEY = 'cerceve_ayar';
   var DEF = {
     api: '', sure: 10, yerlesim: 'akilli', gecis: 'fade', sira: 'karisik', video: true, ses: false,
@@ -1042,7 +1043,28 @@ input[type=checkbox]{width:24px;height:24px}
   }
 
   // ---------- Gösterim ----------
+  // ---------- Otomatik güncelleme ----------
+  // GitHub'daki sayfa yeni sürümse, iki görsel arasında kendini yeniler (ayarlar #hash ve tarayıcıda kalır).
+  var yeniSurum = null;
+  function surumKontrol() {
+    fetch(location.pathname + '?surum=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (t) {
+        var m = /var VERSION = '([^']+)'/.exec(t || '');
+        if (!m || m[1] === VERSION) return;
+        var denenen = '';
+        try { denenen = sessionStorage.getItem('cerceve_denenen') || ''; } catch (e) {}
+        if (denenen === m[1]) return;               // aynı sürüme zaten geçmeyi denedik; döngüye girme
+        yeniSurum = m[1];
+      }).catch(function () {});
+  }
+  function yenidenYukle(hedef) {
+    try { sessionStorage.setItem('cerceve_denenen', hedef || ''); } catch (e) {}
+    location.replace(location.pathname + '?v=' + encodeURIComponent(hedef || Date.now()) + location.hash);
+  }
+
   function next() {
+    if (yeniSurum && !onAra) { yenidenYukle(yeniSurum); return; }
     if (!items.length) return;
     if (night) { clearTimeout(timer); timer = null; return; }
     if (bekleyenNot && cfg.ekNot && aktifNotlar().length) {   // yeni not sırasını beklemez
@@ -1401,6 +1423,7 @@ input[type=checkbox]{width:24px;height:24px}
   function closeSettings() { $('settings').className = 'panel'; govde(true); }
 
   $('oCancel').addEventListener('click', closeSettings);
+  $('oYenile2').addEventListener('click', function () { yenidenYukle(String(Date.now())); });
   $('oSave').addEventListener('click', function () {
     var before = { api: cfg.api, video: cfg.video, sira: cfg.sira, yerlesim: cfg.yerlesim, bulanik: cfg.bulanik };
     cfg.sure = +$('oSure').value; cfg.yerlesim = $('oYerlesim').value; cfg.yazi = $('oYazi').value;
@@ -1468,11 +1491,13 @@ input[type=checkbox]{width:24px;height:24px}
   setInterval(fetchNews, 30 * 60000);
   fetchSpor();
   setInterval(fetchSpor, 10 * 60000);
+  setTimeout(surumKontrol, 60000);
+  setInterval(surumKontrol, 10 * 60000);
   if (cfg.api) start();
   else { $('setup').className = 'panel show'; govde(false); }
 
   // test için dışa aç
-  window.__cerceve = { cfg: cfg, state: function () { return { items: items.length, queue: queue.length, current: current && current.id, paused: paused, night: night }; }, next: next, prev: prev, ara: showAra, ekran: siradakiEkran, notlar: fetchNotes, yeniNotGoster: function () { bekleyenNot = true; next(); }, notZamanGeri: function (dk) { sonNotZamani -= dk * 60000; } };
+  window.__cerceve = { cfg: cfg, state: function () { return { items: items.length, queue: queue.length, current: current && current.id, paused: paused, night: night }; }, next: next, prev: prev, ara: showAra, ekran: siradakiEkran, surumKontrol: surumKontrol, yeniSurum: function () { return yeniSurum; }, notlar: fetchNotes, yeniNotGoster: function () { bekleyenNot = true; next(); }, notZamanGeri: function (dk) { sonNotZamani -= dk * 60000; } };
 })();
 </script>
 </body>
