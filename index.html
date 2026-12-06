@@ -421,7 +421,7 @@ input[type=checkbox]{width:24px;height:24px}
 (function () {
   'use strict';
 
-  var VERSION = 'v2.7';
+  var VERSION = 'v2.7.1';
   var KEY = 'cerceve_ayar';
   var DEF = {
     api: '', sure: 10, yerlesim: 'akilli', gecis: 'fade', sira: 'karisik', video: true, ses: false,
@@ -556,7 +556,8 @@ input[type=checkbox]{width:24px;height:24px}
     var el = $('toast'); el.textContent = t; el.style.opacity = 1;
     clearTimeout(toastT); toastT = setTimeout(function () { el.style.opacity = 0; }, 4000);
   }
-  function schedule(fn, ms) { clearTimeout(timer); timer = null; if (paused) return; timer = setTimeout(fn, ms); }
+  var bitisZamani = Date.now() + 120000, sonHata = '', pauseZamani = 0;
+  function schedule(fn, ms) { clearTimeout(timer); timer = null; bitisZamani = Date.now() + ms; if (paused) return; timer = setTimeout(fn, ms); }
   function shuffle(a) {
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
@@ -739,7 +740,8 @@ input[type=checkbox]{width:24px;height:24px}
 
   // ---------- Not panosu ----------
   var notlar = [], gorulenNot = {}, notIlk = true, bekleyenNot = false;
-  function apiCall(q) { return cfg.api + (cfg.api.indexOf('?') > -1 ? '&' : '?') + q + '&_=' + Date.now(); }
+  var CIHAZ = /Android/i.test(navigator.userAgent) ? 'Tablet' : /iPhone|iPad/i.test(navigator.userAgent) ? 'Telefon' : 'PC';
+  function apiCall(q) { return cfg.api + (cfg.api.indexOf('?') > -1 ? '&' : '?') + q + '&v=' + encodeURIComponent(VERSION) + '&_=' + Date.now(); }
   function fetchNotes() {
     if (!cfg.api || !cfg.ekNot) return;
     fetch(apiCall('islem=notlar'), { cache: 'no-store' })
@@ -1282,8 +1284,13 @@ input[type=checkbox]{width:24px;height:24px}
     location.replace(location.pathname + '?v=' + encodeURIComponent(hedef || Date.now()) + location.hash);
   }
 
+  // next() hiçbir hatada zinciri koparmasın: hata olursa kaydet, 8 sn sonra tekrar dene
   function next() {
-    if (yeniSurum && !onAra) { yenidenYukle(yeniSurum); return; }
+    try { nextIc(); }
+    catch (e) { sonHata = 'next: ' + (e && e.message); try { schedule(next, 8000); } catch (e2) {} }
+  }
+  function nextIc() {
+    if (yeniSurum && !bekleyenNot && !bekleyenGol.length) { yenidenYukle(yeniSurum); return; }
     if (!items.length) return;
     if (night) { clearTimeout(timer); timer = null; return; }
     if (bekleyenGol.length) {                                  // GOL her şeyin önüne geçer
@@ -1431,6 +1438,7 @@ input[type=checkbox]{width:24px;height:24px}
         var p2 = v.play(); if (p2 && p2.catch) p2.catch(fail);
       });
       timer = setTimeout(fail, 45000);       // 45 sn içinde başlamazsa atla
+      bitisZamani = Date.now() + 45000;
     } else {
       yukle(it, function (img) {
         if (my !== seq || done) return;
@@ -1461,6 +1469,7 @@ input[type=checkbox]{width:24px;height:24px}
         });
       });
       timer = setTimeout(fail, 50000);
+      bitisZamani = Date.now() + 50000;
     }
   }
 
@@ -1536,6 +1545,7 @@ input[type=checkbox]{width:24px;height:24px}
 
   function togglePause() {
     paused = !paused;
+    pauseZamani = Date.now();
     $('bPlay').innerHTML = paused ? '&#9654;&#xFE0E;' : '&#10074;&#10074;';
     $('bPlay').title = paused ? 'Devam' : 'Duraklat';
     var v = stage.querySelector('.slide.on video');
@@ -1723,6 +1733,40 @@ input[type=checkbox]{width:24px;height:24px}
   setInterval(surumKontrol, 10 * 60000);
   if (cfg.api) start();
   else { $('setup').className = 'panel show'; govde(false); }
+
+  // ---------- Bekçi: ekran takılırsa kendini kurtarır ----------
+  // Beklenen süreden 90 sn fazla aynı ekranda kalırsa sonrakine geçer (yeni sürüm varsa yenilenir).
+  // Dokunmayla duraklatıldıysa 15 dk sonra kendiliğinden devam eder.
+  function ekranAdi() {
+    var e = stage.lastChild;
+    if (!e) return 'boş';
+    if (e.querySelector && e.querySelector('.nt')) return 'not';
+    if (e.querySelector && e.querySelector('.golw')) return 'gol';
+    if (onAra) return 'bilgi';
+    return current ? current.tur : '?';
+  }
+  setInterval(function () {
+    if (night || !items.length) return;
+    var now = Date.now();
+    if (paused && now - pauseZamani > 15 * 60000) togglePause();
+    if (paused) return;
+    if (now > bitisZamani + 90000) {
+      sonHata = 'bekçi: ' + ekranAdi() + ' ekranında takıldı';
+      if (yeniSurum) { yenidenYukle(yeniSurum); return; }
+      bitisZamani = now + 60000;
+      next();
+    }
+  }, 30000);
+  window.addEventListener('error', function (e) { sonHata = 'js: ' + (e && e.message) + ' @' + (e && e.lineno); });
+  // Nabız: sunucuya durum bildirir (…/exec?islem=durum adresinden görülebilir)
+  function nabiz() {
+    if (!cfg.api) return;
+    var q = 'islem=nabiz&cihaz=' + CIHAZ + '&ekran=' + encodeURIComponent(ekranAdi() + (paused ? ' (duraklatılmış)' : '') + (night ? ' (gece)' : '')) +
+      '&foto=' + items.length + '&hata=' + encodeURIComponent(sonHata.slice(0, 200)) + '&ua=' + encodeURIComponent(navigator.userAgent.slice(0, 160));
+    fetch(apiCall(q), { cache: 'no-store' }).catch(function () {});
+  }
+  setTimeout(nabiz, 20000);
+  setInterval(nabiz, 5 * 60000);
 
   // test için dışa aç
   window.__cerceve = { cfg: cfg, state: function () { return { items: items.length, queue: queue.length, current: current && current.id, paused: paused, night: night }; }, next: next, prev: prev, ara: showAra, ekran: siradakiEkran, surumKontrol: surumKontrol, yeniSurum: function () { return yeniSurum; }, notlar: fetchNotes, yeniNotGoster: function () { bekleyenNot = true; next(); }, canliIsle: canliIsle, canli: function () { return canli; }, notZamanGeri: function (dk) { sonNotZamani -= dk * 60000; } };
