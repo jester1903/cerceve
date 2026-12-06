@@ -103,6 +103,39 @@ body.yb-b #info .a{font-size:5.8vmin} body.yb-b #info .d{font-size:3.9vmin} body
 .hv .day .x span{opacity:.6}
 .hv .day .p{font-size:2.6vmin;color:#9fd2ff;margin-top:.6vmin;min-height:3vmin}
 
+/* Canlı skor rozeti */
+#canli{position:fixed;left:50%;top:2.4vmin;-webkit-transform:translateX(-50%);transform:translateX(-50%);z-index:4;display:none;
+  background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.18);border-radius:5vmin;padding:1vmin 2.6vmin;font-size:3vmin;white-space:nowrap}
+#canli.on{display:block}
+#canli .nk{display:inline-block;width:1.4vmin;height:1.4vmin;border-radius:50%;background:#ff3b3b;margin-right:1.2vmin;vertical-align:middle;
+  -webkit-animation:blink 1.4s infinite;animation:blink 1.4s infinite}
+#canli b{margin:0 1vmin;font-weight:700}
+#canli .dk{opacity:.7;margin-left:1.4vmin;font-size:2.6vmin}
+/* GOL ekranı */
+.golw{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+  -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-box-align:center;-webkit-align-items:center;align-items:center;text-align:center;overflow:hidden;background:#111}
+.golw .cz{position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:repeating-linear-gradient(115deg,#0b0b0b 0,#0b0b0b 7vmin,#f4f4f4 7vmin,#f4f4f4 14vmin);opacity:.16;
+  -webkit-animation:czKay 6s linear infinite;animation:czKay 6s linear infinite}
+.golw.milli{background:#7a0c12}.golw.milli .cz{background:repeating-linear-gradient(115deg,#c8102e 0,#c8102e 7vmin,#a00d24 7vmin,#a00d24 14vmin);opacity:.5}
+.golw.rakip{background:#1b1f26}.golw.rakip .cz{display:none}
+@-webkit-keyframes czKay{to{-webkit-transform:translateX(14vmin)}} @keyframes czKay{to{transform:translateX(14vmin)}}
+.golw > div{position:relative}
+.golw .gy{font-size:17vmin;font-weight:900;letter-spacing:.04em;line-height:1;text-shadow:0 1vmin 4vmin rgba(0,0,0,.6);
+  -webkit-animation:golGir .9s cubic-bezier(.2,1.5,.4,1) both,golNab 1s ease-in-out .9s 4;animation:golGir .9s cubic-bezier(.2,1.5,.4,1) both,golNab 1s ease-in-out .9s 4}
+.golw.rakip .gy{font-size:15vmin;opacity:.85;-webkit-animation:golGir .7s ease both;animation:golGir .7s ease both}
+@-webkit-keyframes golGir{from{opacity:0;-webkit-transform:scale(.2)}} @keyframes golGir{from{opacity:0;transform:scale(.2)}}
+@-webkit-keyframes golNab{50%{-webkit-transform:scale(1.08)}} @keyframes golNab{50%{transform:scale(1.08)}}
+.golw .gt{font-size:5vmin;margin-top:2vmin;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.golw .gs{font-size:12vmin;font-weight:700;margin:2.5vmin 0 1vmin;-webkit-animation:belir2 .6s ease .6s both;animation:belir2 .6s ease .6s both}
+.golw .gs span{font-size:5vmin;font-weight:400;opacity:.85;vertical-align:middle;margin:0 3vmin}
+.golw .go{font-size:6.4vmin;font-weight:600;-webkit-animation:belir2 .6s ease 1s both;animation:belir2 .6s ease 1s both}
+.golw .go small{font-size:3.6vmin;opacity:.75;font-weight:400}
+.golw .gd{font-size:4vmin;opacity:.8;margin-top:1vmin;-webkit-animation:belir2 .6s ease 1.2s both;animation:belir2 .6s ease 1.2s both}
+.golw .gl{position:absolute;bottom:4vmin;left:0;right:0;font-size:2.8vmin;opacity:.55;letter-spacing:.1em;text-transform:uppercase}
+@-webkit-keyframes belir2{from{opacity:0;-webkit-transform:translateY(3vmin)}} @keyframes belir2{from{opacity:0;transform:translateY(3vmin)}}
+.mg .gl2{font-size:3vmin;opacity:.85;margin-top:1.6vmin;line-height:1.5}
+
 /* Not panosu */
 .nt .head{font-size:3.4vmin;opacity:.8;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3vmin}
 .nt .notes{white-space:normal}
@@ -258,6 +291,7 @@ input[type=checkbox]{width:24px;height:24px}
 <div id="alt"></div>
 <div id="info" class="shadow"><div class="a" id="iAlbum"></div><div class="d" id="iDate"></div></div>
 <div id="clock" class="shadow"></div>
+<div id="canli"></div>
 <div id="msg" class="shadow"></div>
 <div id="toast"></div>
 <div id="night"></div>
@@ -348,6 +382,8 @@ input[type=checkbox]{width:24px;height:24px}
       <label><input type="checkbox" value="gezi"> Gezi</label>
     </div>
     <div class="row"><label for="oEkSpor">· Spor (maç günü modu dahil)</label><input type="checkbox" id="oEkSpor"></div>
+    <div class="row"><label for="oEkCanli">· Canlı skor + anlık GOL bildirimi (futbol)</label><input type="checkbox" id="oEkCanli"></div>
+    <div class="row"><label for="oGolSes">· Gol sesi ve anons</label><input type="checkbox" id="oGolSes"></div>
     <div class="full kats" id="oTakims"><label style="display:block;margin-bottom:4px">Takımlar</label>
       <label><input type="checkbox" value="bjk_futbol"> Beşiktaş Futbol</label>
       <label><input type="checkbox" value="bjk_basket"> Beşiktaş Basketbol</label>
@@ -385,11 +421,11 @@ input[type=checkbox]{width:24px;height:24px}
 (function () {
   'use strict';
 
-  var VERSION = 'v2.6';
+  var VERSION = 'v2.7';
   var KEY = 'cerceve_ayar';
   var DEF = {
     api: '', sure: 10, yerlesim: 'akilli', gecis: 'fade', sira: 'karisik', video: true, ses: false,
-    yenile: 5, araEkran: 8, araSure: 10, ekSaat: true, ekHava: true, ekNot: true, notAnim: true, notSes: true, notKonus: true, notTekrar: 5, ekHaber: true, ekSpor: true, ekAni: true, sporTakim: 'bjk_futbol,bjk_basket,vakifbank,milli', haberKat: 'spor,bilim,teknoloji,kultur', sehir: 'İstanbul', lat: 41.01, lon: 28.98, yazi: 'o', bilgi: true, saat: true, bulanik: true, geceBas: '', geceBit: ''
+    yenile: 5, araEkran: 8, araSure: 10, ekSaat: true, ekHava: true, ekNot: true, notAnim: true, notSes: true, notKonus: true, notTekrar: 5, ekHaber: true, ekSpor: true, ekCanli: true, golSes: true, ekAni: true, sporTakim: 'bjk_futbol,bjk_basket,vakifbank,milli', haberKat: 'spor,bilim,teknoloji,kultur', sehir: 'İstanbul', lat: 41.01, lon: 28.98, yazi: 'o', bilgi: true, saat: true, bulanik: true, geceBas: '', geceBit: ''
   };
 
   function $(id) { return document.getElementById(id); }
@@ -971,6 +1007,13 @@ input[type=checkbox]{width:24px;height:24px}
   }
   function macHtml() {
     var list = bugunMaclar();
+    // ESPN'de olup TheSportsDB'de görünmeyen bugünkü maçlar (ör. kupa) de eklensin
+    if (cfg.ekCanli) canli.forEach(function (c) {
+      if (c.durum === 'pre' || list.length >= 2) return;
+      for (var i = 0; i < list.length; i++) if (list[i].t.id === c.takim) return;
+      var t = null; takimlar.forEach(function (x) { if (x.id === c.takim) t = x; });
+      list.push({ t: t || { id: c.takim, ikon: '⚽', brans: 'Futbol' }, m: { ev: c.ev.ad, dep: c.dep.ad, tarih: c.tarih, lig: c.lig }, durum: c.durum === 'in' ? 'canli' : 'bitti' });
+    });
     var h = '<div class="wrap mg' + (list.length > 1 ? ' two' : '') + '">';
     list.forEach(function (x) {
       var m = x.m;
@@ -979,7 +1022,14 @@ input[type=checkbox]{width:24px;height:24px}
       else if (x.durum === 'canli') h += '<div class="tag live">● MAÇ OYNANIYOR</div>';
       else h += '<div class="tag fin">MAÇ SONUCU</div>';
       h += '<div class="ik">' + x.t.ikon + '</div>';
-      if (x.durum === 'bitti') {
+      var c = cfg.ekCanli ? canliBul(x.t.id) : null;
+      if (c && c.durum !== 'pre') {
+        h += '<div class="vs">' + esc(c.ev.ad) + ' – ' + esc(c.dep.ad) + '</div><div class="sc">' + (c.ev.skor || 0) + ' – ' + (c.dep.skor || 0) + '</div>' +
+          '<div class="info2">' + (c.durum === 'in' ? '⏱ ' + esc(durumYazi(c)) + ' · ' : '') + esc(c.lig) + '</div>';
+        if (c.goller && c.goller.length) h += '<div class="gl2">' + c.goller.map(function (g) {
+          return '⚽ ' + esc(dkYazi(g.dk)) + '\' ' + esc(g.oyuncu) + (g.pen ? ' (P)' : '') + (g.kk ? ' (KK)' : '') + ' <small>· ' + esc(g.taraf === 'ev' ? c.ev.ad : c.dep.ad) + '</small>';
+        }).join('<br>') + '</div>';
+      } else if (x.durum === 'bitti') {
         var r = gbm(m);
         h += '<div class="vs">' + esc(m.ev) + ' – ' + esc(m.dep) + '</div><div class="sc">' + m.evSkor + ' – ' + m.depSkor + '</div>' +
           '<div class="info2"><span class="gbm g-' + r + '">' + r + '</span>' + esc(x.t.brans) + (m.lig ? ' · ' + esc(m.lig) : '') + '</div>';
@@ -992,6 +1042,134 @@ input[type=checkbox]{width:24px;height:24px}
       h += '</div>';
     });
     return h + '</div>';
+  }
+
+  // ---------- Canlı skor + GOL bildirimi ----------
+  var canli = [], golSkor = {}, golBekle = {}, canliIlk = true, bekleyenGol = [], canliTimer = null;
+  function canliSecili(m) { return (',' + cfg.sporTakim + ',').indexOf(',' + m.takim + ',') > -1; }
+  function canliAralik() {
+    var now = Date.now(), hizli = false;
+    for (var k in golBekle) hizli = true;
+    if (hizli) return 15000;
+    canli.forEach(function (m) {
+      if (m.durum === 'in') hizli = true;
+      else if (m.durum === 'pre' && new Date(m.tarih).getTime() - now < 30 * 60000) hizli = true;
+    });
+    // ESPN maçı henüz listelemediyse TheSportsDB'deki bugünkü maç saatine de bak
+    seciliTakimlar().forEach(function (t) {
+      var n = t.sonraki;
+      if (n && n.tarih) { var f = new Date(n.tarih).getTime() - now; if (f < 20 * 60000 && f > -150 * 60000) hizli = true; }
+    });
+    return hizli ? 30000 : 5 * 60000;
+  }
+  function fetchCanli() {
+    clearTimeout(canliTimer);
+    if (!cfg.api || !cfg.ekCanli) { canli = []; canliRozet(); canliTimer = setTimeout(fetchCanli, 5 * 60000); return; }
+    fetch(apiCall('islem=canli'), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.ok) canliIsle(d.maclar || []); })
+      .catch(function () {})
+      .then(function () { canliTimer = setTimeout(fetchCanli, canliAralik()); });
+  }
+  // Yeni golü bul: önceki sayıdan sonra eklenen goller içinde o tarafa yazılanı (yoksa sonuncusu)
+  function yeniGol(m, taraf, oncekiN) {
+    var yeni = (m.goller || []).slice(oncekiN), g = null;
+    for (var i = yeni.length - 1; i >= 0; i--) if (yeni[i].taraf === taraf || yeni[i].kk) { g = yeni[i]; break; }
+    return g;
+  }
+  function canliIsle(list) {
+    list = list.filter(canliSecili);
+    list.forEach(function (m) {
+      var ev = m.ev.skor || 0, dep = m.dep.skor || 0, n = (m.goller || []).length;
+      var o = golSkor[m.id];
+      if (o && !canliIlk && !night) {
+        var artis = [];
+        if (ev > o.ev) artis.push('ev');
+        if (dep > o.dep) artis.push('dep');
+        if (artis.length) {
+          var gs = artis.map(function (t) { return yeniGol(m, t, o.n); });
+          // Skor değişti ama golü atan henüz gelmediyse bir tur (≈15 sn) bekle
+          if (gs.some(function (g) { return !g; }) && !golBekle[m.id]) { golBekle[m.id] = 1; return; }
+          artis.forEach(function (t, i) { bekleyenGol.push({ tur: 'gol', m: m, taraf: t, g: gs[i] }); });
+        }
+        if (o.durum === 'in' && m.durum === 'post') bekleyenGol.push({ tur: 'bitti', m: m });
+      }
+      delete golBekle[m.id];
+      golSkor[m.id] = { ev: ev, dep: dep, n: n, durum: m.durum };
+    });
+    canliIlk = false;
+    canli = list;
+    canliRozet();
+    if (bekleyenGol.length && items.length && !night) next();     // ne gösteriliyorsa kes
+  }
+  function dkYazi(dk) { return String(dk || '').replace(/'/g, '').replace(/\s/g, ''); }
+  function durumYazi(m) {
+    var d = m.detay || '';
+    if (/^HT$/i.test(d) || /half/i.test(d)) return 'Devre arası';
+    if (/^FT/i.test(d) || m.durum === 'post') return 'Maç sonu';
+    return m.dakika ? m.dakika : d;
+  }
+  function canliRozet() {
+    var el = $('canli'); if (!el) return;
+    var m = null;
+    if (cfg.ekCanli) for (var i = 0; i < canli.length; i++) if (canli[i].durum === 'in') { m = canli[i]; break; }
+    if (!m) { el.className = ''; return; }
+    el.innerHTML = '<span class="nk"></span>' + esc(m.ev.kisa || m.ev.ad) + '<b>' + (m.ev.skor || 0) + ' – ' + (m.dep.skor || 0) + '</b>' +
+      esc(m.dep.kisa || m.dep.ad) + '<span class="dk">' + esc(durumYazi(m)) + '</span>';
+    el.className = 'on shadow';
+  }
+  function golHtml(a) {
+    var m = a.m, biz = a.taraf === m.biz, t = a.taraf === 'ev' ? m.ev : m.dep, g = a.g;
+    var sinif = biz ? (m.takim === 'milli' ? 'milli' : 'biz') : 'rakip';
+    var h = '<div class="golw ' + sinif + '"><div class="cz"></div>' +
+      '<div class="gy">' + (biz ? 'GOOOL!' : 'GOL') + '</div>' +
+      '<div class="gt">⚽ ' + esc(t.ad) + '</div>' +
+      '<div class="gs"><span>' + esc(m.ev.ad) + '</span>' + (m.ev.skor || 0) + ' – ' + (m.dep.skor || 0) + '<span>' + esc(m.dep.ad) + '</span></div>';
+    if (g && g.oyuncu) h += '<div class="go">' + esc(g.oyuncu) + (g.pen ? ' <small>(penaltı)</small>' : '') + (g.kk ? ' <small>(kendi kalesine)</small>' : '') + '</div>';
+    if (g && g.dk) h += '<div class="gd">' + esc(dkYazi(g.dk)) + '. dakika</div>';
+    return h + '<div class="gl">' + esc(m.lig) + '</div></div>';
+  }
+  function bitisHtml(a) {
+    var m = a.m, bs = m.biz === 'ev' ? m.ev.skor : m.dep.skor, rs = m.biz === 'ev' ? m.dep.skor : m.ev.skor;
+    var r = bs > rs ? 'G' : bs === rs ? 'B' : 'M';
+    return '<div class="golw ' + (r === 'G' ? (m.takim === 'milli' ? 'milli' : 'biz') : 'rakip') + '"><div class="cz"></div>' +
+      '<div class="gt">Maç sonucu</div>' +
+      '<div class="gs"><span>' + esc(m.ev.ad) + '</span>' + (m.ev.skor || 0) + ' – ' + (m.dep.skor || 0) + '<span>' + esc(m.dep.ad) + '</span></div>' +
+      '<div class="gd">' + (r === 'G' ? 'Kazandık! 🎉' : r === 'B' ? 'Berabere' : 'Kaybettik') + '</div>' +
+      '<div class="gl">' + esc(m.lig) + '</div></div>';
+  }
+  // Tribün uğultusu + düdük (WebAudio) ve Türkçe anons
+  function golSesi(a) {
+    if (!cfg.golSes) return;
+    var m = a.m, biz = a.taraf === m.biz, t = a.taraf === 'ev' ? m.ev : m.dep, g = a.g;
+    sesAc();
+    if (sesCtx && sesCtx.state === 'running' && biz) {
+      var now = sesCtx.currentTime, len = Math.floor(sesCtx.sampleRate * 4.5);
+      var buf = sesCtx.createBuffer(1, len, sesCtx.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      var src = sesCtx.createBufferSource(); src.buffer = buf;
+      var lp = sesCtx.createBiquadFilter(); lp.type = 'bandpass'; lp.frequency.value = 700; lp.Q.value = 0.5;
+      var gn = sesCtx.createGain();
+      gn.gain.setValueAtTime(0.0001, now); gn.gain.exponentialRampToValueAtTime(0.7, now + 0.8);
+      gn.gain.setValueAtTime(0.7, now + 2.8); gn.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
+      src.connect(lp); lp.connect(gn); gn.connect(sesCtx.destination); src.start(now);
+    }
+    var skor = (m.ev.skor || 0) + ' ' + (m.dep.skor || 0);
+    var metin = biz ? 'Gol! ' + t.ad + '!' + (g && g.oyuncu ? ' Golü atan ' + g.oyuncu + '.' : '') + (g && g.dk ? ' ' + dkYazi(g.dk) + '. dakika.' : '') + ' Skor ' + skor + '.'
+                    : 'Gol. ' + t.ad + ' golü buldu. Skor ' + skor + '.';
+    if (window.speechSynthesis && !trSes) sesleriBul();
+    if (!window.speechSynthesis || !trSes) return zil(biz ? 4.5 : 0.3);
+    setTimeout(function () {
+      try {
+        var u = new SpeechSynthesisUtterance(metin);
+        u.voice = trSes; u.lang = trSes.lang; u.rate = biz ? 1.05 : 0.95; u.pitch = biz ? 1.2 : 1; u.volume = 1;
+        speechSynthesis.cancel(); speechSynthesis.speak(u);
+      } catch (e) {}
+    }, (biz ? 1.6 : 0.6) * 1000);
+  }
+  function canliBul(takimId) {
+    for (var i = 0; i < canli.length; i++) if (canli[i].takim === takimId) return canli[i];
+    return null;
   }
 
   // ---------- Bu gün, geçmiş yıllarda ----------
@@ -1031,7 +1209,7 @@ input[type=checkbox]{width:24px;height:24px}
     if (cfg.ekHaber && haberler.length) a.push('haber');
     if (cfg.ekAni && anilar().liste.length) a.splice(1, 0, 'ani');
     if (cfg.ekSpor && seciliTakimlar().length) {
-      if (bugunMaclar().length) a.unshift('mac');     // maç günü: önce maç ekranı
+      if (bugunMaclar().length || (cfg.ekCanli && canli.some(function (c) { return c.durum === 'in'; }))) a.unshift('mac');     // maç günü: önce maç ekranı
       a.push('spor');
     }
     return a;
@@ -1108,6 +1286,12 @@ input[type=checkbox]{width:24px;height:24px}
     if (yeniSurum && !onAra) { yenidenYukle(yeniSurum); return; }
     if (!items.length) return;
     if (night) { clearTimeout(timer); timer = null; return; }
+    if (bekleyenGol.length) {                                  // GOL her şeyin önüne geçer
+      var a = bekleyenGol.shift();
+      showAra(a.tur === 'bitti' ? bitisHtml(a) : golHtml(a), a.tur === 'bitti' ? 12 : 15, true);
+      if (a.tur === 'gol') golSesi(a);
+      return;
+    }
     if (bekleyenNot && cfg.ekNot && aktifNotlar().length) {   // yeni not sırasını beklemez
       bekleyenNot = false;
       showAra(notHtml(true), Math.max(cfg.araSure, 15) + (cfg.notAnim ? 4 : 0));
@@ -1450,7 +1634,7 @@ input[type=checkbox]{width:24px;height:24px}
   function openSettings() {
     hideBar();
     setSel('oSure', cfg.sure); setSel('oYerlesim', cfg.yerlesim); setSel('oYazi', cfg.yazi); setSel('oGecis', cfg.gecis); setSel('oSira', cfg.sira); setSel('oYenile', cfg.yenile); setSel('oAra', cfg.araEkran); setSel('oAraSure', cfg.araSure);
-    $('oEkSaat').checked = cfg.ekSaat; $('oEkHava').checked = cfg.ekHava; $('oEkNot').checked = cfg.ekNot; $('oNotAnim').checked = cfg.notAnim; $('oNotSes').checked = cfg.notSes; $('oNotKonus').checked = cfg.notKonus; setSel('oNotTekrar', cfg.notTekrar); $('oEkHaber').checked = cfg.ekHaber; $('oEkSpor').checked = cfg.ekSpor; $('oEkAni').checked = cfg.ekAni;
+    $('oEkSaat').checked = cfg.ekSaat; $('oEkHava').checked = cfg.ekHava; $('oEkNot').checked = cfg.ekNot; $('oNotAnim').checked = cfg.notAnim; $('oNotSes').checked = cfg.notSes; $('oNotKonus').checked = cfg.notKonus; setSel('oNotTekrar', cfg.notTekrar); $('oEkHaber').checked = cfg.ekHaber; $('oEkSpor').checked = cfg.ekSpor; $('oEkCanli').checked = cfg.ekCanli; $('oGolSes').checked = cfg.golSes; $('oEkAni').checked = cfg.ekAni;
     [].forEach.call($('oTakims').querySelectorAll('input'), function (c) { c.checked = (',' + cfg.sporTakim + ',').indexOf(',' + c.value + ',') > -1; });
     [].forEach.call($('oKats').querySelectorAll('input'), function (c) { c.checked = (',' + cfg.haberKat + ',').indexOf(',' + c.value + ',') > -1; });
     $('oVideo').checked = cfg.video; $('oSes').checked = cfg.ses; $('oBilgi').checked = cfg.bilgi;
@@ -1481,6 +1665,8 @@ input[type=checkbox]{width:24px;height:24px}
     [].forEach.call($('oTakims').querySelectorAll('input'), function (c) { if (c.checked) tt.push(c.value); });
     cfg.sporTakim = tt.join(',');
     cfg.ekSpor = $('oEkSpor').checked;
+    cfg.ekCanli = $('oEkCanli').checked; cfg.golSes = $('oGolSes').checked;
+    canliRozet(); fetchCanli();
     cfg.ekAni = $('oEkAni').checked;
     if (cfg.ekSpor && !takimlar.length) fetchSpor();
     cfg.gecis = $('oGecis').value; cfg.sira = $('oSira').value;
@@ -1532,13 +1718,14 @@ input[type=checkbox]{width:24px;height:24px}
   setInterval(fetchNews, 30 * 60000);
   fetchSpor();
   setInterval(fetchSpor, 10 * 60000);
+  setTimeout(fetchCanli, 4000);
   setTimeout(surumKontrol, 60000);
   setInterval(surumKontrol, 10 * 60000);
   if (cfg.api) start();
   else { $('setup').className = 'panel show'; govde(false); }
 
   // test için dışa aç
-  window.__cerceve = { cfg: cfg, state: function () { return { items: items.length, queue: queue.length, current: current && current.id, paused: paused, night: night }; }, next: next, prev: prev, ara: showAra, ekran: siradakiEkran, surumKontrol: surumKontrol, yeniSurum: function () { return yeniSurum; }, notlar: fetchNotes, yeniNotGoster: function () { bekleyenNot = true; next(); }, notZamanGeri: function (dk) { sonNotZamani -= dk * 60000; } };
+  window.__cerceve = { cfg: cfg, state: function () { return { items: items.length, queue: queue.length, current: current && current.id, paused: paused, night: night }; }, next: next, prev: prev, ara: showAra, ekran: siradakiEkran, surumKontrol: surumKontrol, yeniSurum: function () { return yeniSurum; }, notlar: fetchNotes, yeniNotGoster: function () { bekleyenNot = true; next(); }, canliIsle: canliIsle, canli: function () { return canli; }, notZamanGeri: function (dk) { sonNotZamani -= dk * 60000; } };
 })();
 </script>
 </body>
