@@ -104,6 +104,8 @@ body.yb-b #info .a{font-size:5.8vmin} body.yb-b #info .d{font-size:3.9vmin} body
 .hv .day .p{font-size:2.6vmin;color:#9fd2ff;margin-top:.6vmin;min-height:3vmin}
 
 /* Canlı skor rozeti */
+#sesKilit{position:fixed;right:2vmin;top:2vmin;z-index:4;font-size:3vmin;opacity:.45;display:none}
+#sesKilit.on{display:block}
 #canli{position:fixed;left:50%;top:2.4vmin;-webkit-transform:translateX(-50%);transform:translateX(-50%);z-index:4;display:none;
   background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.18);border-radius:5vmin;padding:1vmin 2.6vmin;font-size:3vmin;white-space:nowrap}
 #canli.on{display:block}
@@ -292,6 +294,7 @@ input[type=checkbox]{width:24px;height:24px}
 <div id="info" class="shadow"><div class="a" id="iAlbum"></div><div class="d" id="iDate"></div></div>
 <div id="clock" class="shadow"></div>
 <div id="canli"></div>
+<div id="sesKilit" class="shadow" title="Ses ve tam ekran için ekrana bir kez dokunun">🔇</div>
 <div id="msg" class="shadow"></div>
 <div id="toast"></div>
 <div id="night"></div>
@@ -421,7 +424,7 @@ input[type=checkbox]{width:24px;height:24px}
 (function () {
   'use strict';
 
-  var VERSION = 'v2.7.1';
+  var VERSION = 'v2.7.2';
   var KEY = 'cerceve_ayar';
   var DEF = {
     api: '', sure: 10, yerlesim: 'akilli', gecis: 'fade', sira: 'karisik', video: true, ses: false,
@@ -749,9 +752,20 @@ input[type=checkbox]{width:24px;height:24px}
       .then(function (d) {
         if (!d || !d.ok) return;
         var yeni = false;
+        // Görülen notlar tarayıcıda saklanır: sayfa kendini yenilese de az önce gelen not "yeni" sayılır
+        var kayitli = {};
+        try { kayitli = JSON.parse(localStorage.getItem('cerceve_gorulenNot') || '{}'); } catch (e) {}
         (d.notlar || []).forEach(function (n) {
-          if (!gorulenNot[n.id]) { gorulenNot[n.id] = 1; if (!notIlk) yeni = true; }
+          if (!gorulenNot[n.id]) {
+            gorulenNot[n.id] = 1;
+            var taze = n.tarih && Date.now() - new Date(n.tarih).getTime() < 15 * 60000;
+            if (!notIlk || (!kayitli[n.id] && taze)) yeni = true;
+          }
         });
+        try {
+          var sakla = {}; (d.notlar || []).forEach(function (n) { sakla[n.id] = 1; });
+          localStorage.setItem('cerceve_gorulenNot', JSON.stringify(sakla));
+        } catch (e) {}
         notlar = d.notlar || [];
         if (!aktifNotlar().length) sonNotZamani = Date.now();
         notIlk = false;
@@ -1600,6 +1614,7 @@ input[type=checkbox]{width:24px;height:24px}
     if (isPanelOpen()) return;
     sesAc(); sesleriBul();
     if (firstTouch) { firstTouch = false; goFull(); keepAwake(); }
+    sesKilitGoster();
     if (barVisible()) hideBar(); else showBar();
   });
   document.addEventListener('keydown', function (e) {
@@ -1733,6 +1748,15 @@ input[type=checkbox]{width:24px;height:24px}
   setInterval(surumKontrol, 10 * 60000);
   if (cfg.api) start();
   else { $('setup').className = 'panel show'; govde(false); }
+
+  // Tarayıcı, sayfa her yenilendiğinde sesi bir dokunuşa kadar kilitler: köşede küçük 🔇 bunu gösterir
+  function sesKilitGoster() {
+    var acik = sesCtx && sesCtx.state === 'running';
+    var gerek = cfg.notSes || cfg.notKonus || cfg.golSes;
+    $('sesKilit').className = gerek && !acik ? 'on' : '';
+  }
+  setTimeout(sesKilitGoster, 3000);
+  setInterval(sesKilitGoster, 30000);
 
   // ---------- Bekçi: ekran takılırsa kendini kurtarır ----------
   // Beklenen süreden 90 sn fazla aynı ekranda kalırsa sonrakine geçer (yeni sürüm varsa yenilenir).
