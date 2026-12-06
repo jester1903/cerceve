@@ -429,7 +429,7 @@ input[type=checkbox]{width:24px;height:24px}
 (function () {
   'use strict';
 
-  var VERSION = 'v2.7.3';
+  var VERSION = 'v2.7.4';
   var KEY = 'cerceve_ayar';
   var DEF = {
     api: '', sure: 10, yerlesim: 'akilli', gecis: 'fade', sira: 'karisik', video: true, ses: false,
@@ -1601,11 +1601,19 @@ input[type=checkbox]{width:24px;height:24px}
     if (isFull()) { var x = document.exitFullscreen || document.webkitExitFullscreen; if (x) x.call(document); }
     else goFull();
   }
+  // Ekranı açık ve parlak tut. Dokunuş beklemeden açılışta istenir; tarayıcı bırakırsa (yenileme, sekme
+  // gizlenmesi vb.) dakikada bir yeniden istenir.
   function keepAwake() {
-    if (navigator.wakeLock && navigator.wakeLock.request) {
-      navigator.wakeLock.request('screen').then(function (l) { wakeLock = l; }).catch(function () {});
-    }
+    if (!(navigator.wakeLock && navigator.wakeLock.request)) return;
+    if (wakeLock && !wakeLock.released) return;
+    if (document.visibilityState && document.visibilityState !== 'visible') return;
+    navigator.wakeLock.request('screen').then(function (l) {
+      wakeLock = l;
+      try { l.addEventListener('release', function () { wakeLock = null; setTimeout(keepAwake, 2000); }); } catch (e) {}
+    }).catch(function () {});
   }
+  setTimeout(keepAwake, 1500);
+  setInterval(keepAwake, 60000);
 
   function bind(id, fn) {
     $(id).addEventListener('click', function (e) { e.stopPropagation(); fn(); showBar(); });
@@ -1803,7 +1811,7 @@ input[type=checkbox]{width:24px;height:24px}
   // Nabız: sunucuya durum bildirir (…/exec?islem=durum adresinden görülebilir)
   function nabiz() {
     if (!cfg.api) return;
-    var q = 'islem=nabiz&cihaz=' + CIHAZ + '&ekran=' + encodeURIComponent(ekranAdi() + (paused ? ' (duraklatılmış)' : '') + (night ? ' (gece)' : '')) +
+    var q = 'islem=nabiz&cihaz=' + CIHAZ + '&ekran=' + encodeURIComponent(ekranAdi() + (paused ? ' (duraklatılmış)' : '') + (night ? ' (gece)' : '') + (wakeLock && !wakeLock.released ? ' · ekran kilidi açık' : ' · ekran kilidi YOK')) +
       '&foto=' + items.length + '&hata=' + encodeURIComponent(sonHata.slice(0, 200)) + '&ua=' + encodeURIComponent(navigator.userAgent.slice(0, 160));
     fetch(apiCall(q), { cache: 'no-store' }).catch(function () {});
   }
