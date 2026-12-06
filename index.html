@@ -37,6 +37,11 @@ body.nocursor{cursor:none}
 .cell{-webkit-flex:1;flex:1;position:relative;overflow:hidden}
 .pair .cell+.cell{margin-left:6px}
 .pair.col .cell+.cell{margin-left:0;margin-top:6px}
+.cinfo{position:absolute;left:3vmin;bottom:3.4vmin;z-index:2;max-width:80%;pointer-events:none}
+.cinfo .a{font-weight:600;letter-spacing:.02em;line-height:1.15}.cinfo .d{opacity:.9;margin-top:.5vmin}
+.pair:not(.col) .cell+.cell .cinfo{max-width:52%}
+.cell.etiketli:after{content:'';position:absolute;left:0;right:0;bottom:0;height:35%;z-index:1;
+  background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0))}
 .cell img,.cell canvas{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .kb{-webkit-animation-name:kb;animation-name:kb;-webkit-animation-timing-function:linear;
   animation-timing-function:linear;-webkit-animation-fill-mode:forwards;animation-fill-mode:forwards}
@@ -51,9 +56,9 @@ body.nocursor{cursor:none}
 #info .d{opacity:.9;margin-top:.5vmin}
 #clock{position:fixed;right:4vmin;bottom:2.6vmin;font-weight:200;z-index:3;letter-spacing:.03em;line-height:1}
 /* Alt bilgi boyutu: Küçük / Orta / Büyük */
-body.yb-k #info .a{font-size:3.2vmin} body.yb-k #info .d{font-size:2.2vmin} body.yb-k #clock{font-size:6vmin}
-body.yb-o #info .a{font-size:4.4vmin} body.yb-o #info .d{font-size:3vmin}   body.yb-o #clock{font-size:8.5vmin}
-body.yb-b #info .a{font-size:5.8vmin} body.yb-b #info .d{font-size:3.9vmin} body.yb-b #clock{font-size:11vmin}
+body.yb-k #info .a,body.yb-k .cinfo .a{font-size:3.2vmin} body.yb-k #info .d,body.yb-k .cinfo .d{font-size:2.2vmin} body.yb-k #clock{font-size:6vmin}
+body.yb-o #info .a,body.yb-o .cinfo .a{font-size:4.4vmin} body.yb-o #info .d,body.yb-o .cinfo .d{font-size:3vmin}   body.yb-o #clock{font-size:8.5vmin}
+body.yb-b #info .a,body.yb-b .cinfo .a{font-size:5.8vmin} body.yb-b #info .d,body.yb-b .cinfo .d{font-size:3.9vmin} body.yb-b #clock{font-size:11vmin}
 #msg{position:fixed;top:50%;left:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);
   text-align:center;font-size:18px;line-height:1.5;opacity:.9;max-width:80%;white-space:pre-line;z-index:4;display:none}
 #toast{position:fixed;top:24px;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);
@@ -424,7 +429,7 @@ input[type=checkbox]{width:24px;height:24px}
 (function () {
   'use strict';
 
-  var VERSION = 'v2.7.2';
+  var VERSION = 'v2.7.3';
   var KEY = 'cerceve_ayar';
   var DEF = {
     api: '', sure: 10, yerlesim: 'akilli', gecis: 'fade', sira: 'karisik', video: true, ses: false,
@@ -1474,10 +1479,19 @@ input[type=checkbox]{width:24px;height:24px}
           var k = queue.indexOf(p); if (k > -1) queue.splice(k, 1);
           var box = document.createElement('div');
           box.className = 'pair' + (scrLand() ? '' : ' col');
-          [img, pim].forEach(function (x) {
-            var c = document.createElement('div'); c.className = 'cell';
-            x.className = ''; c.appendChild(x); box.appendChild(c);
+          // İki fotoğrafın albüm/tarih bilgisi farklıysa her birinin altına kendi bilgisi yazılır
+          var e1 = etiket(it), e2 = etiket(p), ayri = cfg.bilgi && (e1.a !== e2.a || e1.d !== e2.d);
+          [[img, e1], [pim, e2]].forEach(function (x) {
+            var c = document.createElement('div'); c.className = 'cell' + (ayri ? ' etiketli' : '');
+            x[0].className = ''; c.appendChild(x[0]);
+            if (ayri) {
+              var ci = document.createElement('div'); ci.className = 'cinfo shadow';
+              ci.innerHTML = '<div class="a">' + esc(x[1].a) + '</div><div class="d">' + esc(x[1].d) + '</div>';
+              c.appendChild(ci);
+            }
+            box.appendChild(c);
           });
+          if (ayri) slide.setAttribute('data-ayri', '1');
           slide.appendChild(box);
           ok(); schedule(next, cfg.sure * 1000);
         });
@@ -1501,13 +1515,17 @@ input[type=checkbox]{width:24px;height:24px}
     void slide.offsetWidth; // geçişin çalışması için
     slide.className += ' on';
     setTimeout(function () { olds.forEach(disposeSlide); }, cfg.gecis === 'yok' ? 30 : 1450);
-    updateInfo(it);
+    updateInfo(it, slide);
     preloadNext();
   }
 
-  function updateInfo(it) {
+  function etiket(it) { return { a: it.album || '', d: it.cekim ? fmtDate(it.cekim) : fmtDate(it.tarih) }; }
+  function updateInfo(it, slide) {
     var info = $('info');
     $('alt').style.opacity = (cfg.bilgi || cfg.saat) ? 1 : 0;
+    if (slide && slide.getAttribute('data-ayri')) {     // etiketler hücrelerin içinde; üstteki karartma onları soldurmasın
+      info.style.opacity = 0; $('alt').style.opacity = 0; return;
+    }
     if (!cfg.bilgi) { info.style.opacity = 0; return; }
     $('iAlbum').textContent = it.album || '';
     $('iDate').textContent = it.cekim ? fmtDate(it.cekim) : fmtDate(it.tarih);
@@ -1700,7 +1718,7 @@ input[type=checkbox]{width:24px;height:24px}
     cfg.geceBas = $('oGeceBas').value; cfg.geceBit = $('oGeceBit').value;
     cfg.api = $('oApi').value.replace(/^\s+|\s+$/g, '');
     saveCfg(); closeSettings(); tick();
-    if (current) updateInfo(current);
+    if (current) updateInfo(current, stage.lastChild);
     if (before.api !== cfg.api || before.video !== cfg.video) {
       items = []; queue = []; hist = []; clearStage(); showMsg('Yükleniyor…'); fetchList();
     } else {
